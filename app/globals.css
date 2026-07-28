@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-steel-950 text-steel-100 font-body antialiased;
+}
+
+::selection {
+  @apply bg-laser text-white;
+}
+
+/* Foco visible accesible, consistente con la identidad técnica */
+:focus-visible {
+  outline: 2px solid theme("colors.laser.DEFAULT");
+  outline-offset: 2px;
+}
+
+.blueprint-bg {
+  background-image: theme("backgroundImage.blueprint");
+  background-size: theme("backgroundSize.grid");
+}
+
+.corner-ticks {
+  position: relative;
+}
+.corner-ticks::before,
+.corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: theme("colors.laser.DEFAULT");
+  opacity: 0.7;
+}
+.corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
